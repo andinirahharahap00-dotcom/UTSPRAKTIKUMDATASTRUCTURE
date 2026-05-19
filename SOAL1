@@ -1,0 +1,36 @@
+def tampilkan_nilai(data):
+    print("Daftar Nilai:", data)
+
+def tambah_nilai(data, nilai_baru):
+    print("\nTambah nilai:", nilai_baru)
+    data.append(nilai_baru)
+
+    print("Data setelah ditambah:")
+    print(data)
+
+def hapus_nilai(data, nilai_hapus):
+    print("\nHapus nilai:", nilai_hapus)
+
+    if nilai_hapus in data:
+        data.remove(nilai_hapus)
+
+        print("Data setelah dihapus:")
+        print(data)
+    else:
+        print("Nilai tidak ditemukan")
+
+def hitung_rata_rata(data):
+    rata = sum(data) / len(data)
+    print("\nRata-rata nilai:", rata)
+
+def nilai_tertinggi_terendah(data):
+    print("Nilai tertinggi:", max(data))
+    print("Nilai terendah:", min(data))
+
+nilai = [70, 80, 90, 75, 85]
+
+tampilkan_nilai(nilai)
+tambah_nilai(nilai, 95)
+hapus_nilai(nilai, 75)
+hitung_rata_rata(nilai)
+nilai_tertinggi_terendah(nilai)

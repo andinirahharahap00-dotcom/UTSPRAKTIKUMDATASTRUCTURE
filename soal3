@@ -1,0 +1,217 @@
+# @title Soal Praktikum Nomor 3
+
+
+class Node:
+    def __init__(self, judul, penyanyi):
+        self.judul = judul
+        self.penyanyi = penyanyi
+
+        self.next = None
+        self.prev = None
+
+
+class CircularDoublyLinkedList:
+
+    def __init__(self):
+        self.head = None
+        self.current = None
+
+    def tambah_lagu(self, judul, penyanyi):
+
+        baru = Node(judul, penyanyi)
+
+        if self.head is None:
+
+            self.head = baru
+
+            baru.next = baru
+            baru.prev = baru
+
+            self.current = baru
+
+        else:
+
+            tail = self.head.prev
+
+            tail.next = baru
+
+            baru.prev = tail
+
+            baru.next = self.head
+
+            self.head.prev = baru
+
+    def hapus_lagu(self, judul):
+
+        if self.head is None:
+            print("Playlist kosong")
+            return
+
+        temp = self.head
+
+        while True:
+
+            if temp.judul.lower() == judul.lower():
+
+                if temp.next == temp:
+
+                    self.head = None
+                    self.current = None
+
+                else:
+
+                    temp.prev.next = temp.next
+                    temp.next.prev = temp.prev
+
+                    if temp == self.head:
+                        self.head = temp.next
+
+                    if temp == self.current:
+                        self.current = temp.next
+
+                print("Lagu dihapus")
+                return
+
+            temp = temp.next
+
+            if temp == self.head:
+                break
+
+        print("Lagu tidak ditemukan")
+
+    def tampilkan(self):
+
+        if self.head is None:
+            print("Playlist kosong")
+            return
+
+        temp = self.head
+        no = 1
+
+        print("\nPlaylist:")
+
+        while True:
+
+            print(
+                f"{no}. {temp.judul} - {temp.penyanyi}"
+            )
+
+            temp = temp.next
+
+            no += 1
+
+            if temp == self.head:
+                break
+
+    def next_lagu(self):
+
+        if self.current:
+            self.current = self.current.next
+
+            print(
+                "Now Playing:",
+                self.current.judul,
+                "-",
+                self.current.penyanyi
+            )
+
+    def prev_lagu(self):
+
+        if self.current:
+            self.current = self.current.prev
+
+            print(
+                "Now Playing:",
+                self.current.judul,
+                "-",
+                self.current.penyanyi
+            )
+
+    def cari(self, judul):
+
+        if self.head is None:
+            return
+
+        temp = self.head
+
+        while True:
+
+            if temp.judul.lower() == judul.lower():
+
+                print(
+                    "Ditemukan:",
+                    temp.judul,
+                    "-",
+                    temp.penyanyi
+                )
+
+                return
+
+            temp = temp.next
+
+            if temp == self.head:
+                break
+
+        print("Lagu tidak ditemukan")
+
+
+playlist = CircularDoublyLinkedList()
+
+while True:
+
+    print("\n===== MENU PLAYLIST =====")
+    print("1. Tambah Lagu")
+    print("2. Hapus Lagu")
+    print("3. Tampilkan Playlist")
+    print("4. Next Lagu")
+    print("5. Prev Lagu")
+    print("6. Cari Lagu")
+    print("7. Keluar")
+
+    pilih = input("Pilih: ")
+
+    if pilih == '1':
+
+        judul = input("Judul: ")
+        penyanyi = input("Penyanyi: ")
+
+        playlist.tambah_lagu(
+            judul,
+            penyanyi
+        )
+
+    elif pilih == '2':
+
+        judul = input(
+            "Judul lagu dihapus: "
+        )
+
+        playlist.hapus_lagu(judul)
+
+    elif pilih == '3':
+
+        playlist.tampilkan()
+
+    elif pilih == '4':
+
+        playlist.next_lagu()
+
+    elif pilih == '5':
+
+        playlist.prev_lagu()
+
+    elif pilih == '6':
+
+        judul = input(
+            "Cari judul: "
+        )
+
+        playlist.cari(judul)
+
+    elif pilih == '7':
+
+        print("Program selesai")
+        break
+
+    else:
+        print("Pilihan salah")
